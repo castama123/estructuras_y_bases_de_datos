@@ -1659,9 +1659,8 @@ window.WEEK_CONTENT_6_1 = `
       <li>Haz clic en <strong>"New project"</strong>.</li>
       <li>Escribe el nombre <strong>SoundFlow-Pro</strong>, crea una contraseña segura y haz clic en
         <strong>"Create new project"</strong>.</li>
-      <li>En la barra lateral izquierda, haz clic en <strong>Settings</strong> y copia estos dos datos en un
-        bloc de notas, los vas a necesitar más adelante. Vas a encontrarlos en dos apartados distintos, con
-        un ejemplo de cómo se ven:
+      <li>Copia estos dos datos en un bloc de notas, los vas a necesitar más adelante. Con un ejemplo de
+        cómo se ven:
         <div class="concept-grid" style="grid-template-columns: 1fr 1fr; margin-top:0.4rem;">
           <div class="concept-card">
             <h4 style="font-size:0.9rem;">Data API / API URL</h4>
@@ -1678,6 +1677,22 @@ window.WEEK_CONTENT_6_1 = `
           La librería <code>supabase-py</code> ya agrega <code>/rest/v1/</code> por su cuenta, y si lo dejas
           repetido vas a ver el error "Invalid path specified in request URL" (PGRST125).
         </p>
+        <div class="content-box" style="margin-top:0.8rem; border-left:4px solid #2e9e5b;">
+          <p style="margin:0 0 0.4rem; font-weight:700; color:#2e9e5b;">¿Dónde encuentro la URL y la Publishable key?</p>
+          <p style="margin:0 0 0.3rem; font-size:0.88rem;"><strong>Opción 1, la más rápida:</strong> con tu proyecto abierto, pulsa el botón
+            <strong>Connect</strong> que está arriba. Ahí aparecen la <strong>URL del proyecto</strong> y la
+            <strong>Publishable key</strong>, listas para copiar.</p>
+          <p style="margin:0 0 0.3rem; font-size:0.88rem;"><strong>Opción 2, desde Settings:</strong> en la barra lateral izquierda abre
+            <strong>Project Settings</strong> (el ícono de engranaje). La URL está en <strong>Data API</strong> y la clave en
+            <strong>API Keys</strong>, en la pestaña <strong>"Publishable and secret API keys"</strong>. Copia la
+            <strong>Publishable key</strong> (empieza por <code>sb_publishable_</code>); la <em>secret</em> no la uses en esta clase.</p>
+          <p style="margin:0; font-size:0.82rem; color:var(--text-dim);">
+            Si la lista de claves aparece vacía, crea las claves desde esa misma pantalla de <strong>API Keys</strong>. Si solo ves una clave larga
+            que empieza por <code>eyJ</code>, es la clave antigua (<em>anon</em>, en la pestaña "Legacy"): funciona, pero Supabase la está retirando,
+            así que es mejor usar la <code>sb_publishable_</code>. La interfaz de Supabase cambia con frecuencia: si algún botón está en otro
+            lugar, busca "API Keys" en el buscador de Settings.
+          </p>
+        </div>
       </li>
       <li style="margin-top:0.6rem;">En el explorador de Windows, crea una carpeta llamada
         <code>soundflow-ai</code> y arrástrala dentro de VS Code.</li>
@@ -1739,7 +1754,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
         <button class="code-copy-btn" type="button">Copiar</button>
       </div>
       <pre style="overflow-x:auto;"><code>SUPABASE_URL=https://tu_proyecto.supabase.co
-SUPABASE_KEY=tu_publishable_key_que_encontramos_antes</code></pre>
+SUPABASE_PUBLISHABLE_KEY=tu_publishable_key_que_encontramos_antes</code></pre>
     </div>
     <div class="content-box" style="border-left:4px solid #b33a2e; margin-top:0.6rem;">
       <p style="margin:0;">
@@ -1771,7 +1786,7 @@ load_dotenv()
 
 # 2. Traemos las variables (URL y llave) desde el .env
 url: str = os.environ.get("SUPABASE_URL")
-key: str = os.environ.get("SUPABASE_KEY")
+key: str = os.environ.get("SUPABASE_PUBLISHABLE_KEY")
 
 # --- Debugeamos: confirmamos que sí se leyeron ---
 print(f"DEBUG: La URL encontrada es: {url}")
