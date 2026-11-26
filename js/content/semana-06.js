@@ -2673,200 +2673,67 @@ print("Canción actualizada con éxito.")</code></pre>
     </div>
   </div>
 
-  <!-- ===================== EXTRA: CHROMADB ===================== -->
+  <!-- ===================== SUPABASE: PLANES Y LÍMITES ===================== -->
   <div class="activity-section">
     <div class="activity-section-header">
-      <h3>ChromaDB, cómo guarda tus vectores por dentro</h3>
+      <h3>Supabase: planes, límites y pausa del plan gratuito</h3>
     </div>
     <p>
-      Toda esta clase usaste pgvector, una extensión que le agrega el tipo de dato VECTOR a PostgreSQL. Pero
-      no es la única forma de guardar vectores: Chroma es una base de datos vectorial dedicada, de código
-      abierto, pensada específicamente para IA. No es una extensión de nada más, es su propio motor, se usa
-      directamente desde Python sin escribir SQL, y se levanta con una sola línea de código, sin servidor
-      aparte que configurar.
-    </p>
-    <div class="activity-section-header" style="margin-top:1rem;">
-      <h3 style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap; margin:0; font-size:1rem;">
-        <span class="curioso-title-badge">
-          <svg class="curioso-title-spark" viewBox="0 0 24 24" width="14" height="14" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2l1.9 5.7L19.6 9l-5.7 1.9L12 16.6l-1.9-5.7L4.4 9l5.7-1.3L12 2z" fill="currentColor"/>
-          </svg>
-          Dato curioso
-        </span>
-        <span style="color:var(--accent);">De dónde salió Chroma</span>
-      </h3>
-    </div>
-    <div class="curioso-grid">
-      <div class="curioso-card curioso-card--violet">
-        <span class="curioso-card-year">$18M</span>
-        <h4 style="color:#7c3aed; margin:0 0 0.4rem;">De una ronda semilla a 27 mil estrellas</h4>
-        <p style="margin:0; font-size:0.85rem; color:var(--text-dim);">
-          Chroma nació en 2022, fundada por Anton Troynikov y Jeff Huber. En 2023 recaudó 18 millones de
-          dólares en su ronda semilla. Hoy su repositorio en GitHub supera las 27,000 estrellas, una de las
-          bases de datos vectoriales de código abierto más populares que existen.
-        </p>
-        <div class="curioso-timeline">
-          <span class="curioso-timeline-label" style="color:#7c3aed;">Fundada · 2022</span>
-          <div class="curioso-timeline-track"><div class="curioso-timeline-dot"></div></div>
-          <span class="curioso-timeline-label" style="color:#7c3aed;">Chroma Cloud · 2025</span>
-        </div>
-      </div>
-      <div class="curioso-card curioso-card--green">
-        <span class="curioso-card-year">0</span>
-        <h4 style="color:#6f9d7c; margin:0 0 0.4rem;">Mintlify: cero incidentes de guardia</h4>
-        <p style="margin:0; font-size:0.85rem; color:var(--text-dim);">
-          Mintlify, la plataforma que usan miles de empresas de tecnología para su documentación, migró su
-          buscador a Chroma Cloud. Según el caso publicado por Chroma, los incidentes de guardia relacionados
-          con el buscador (las alertas nocturnas por fallas) desaparecieron por completo.
-        </p>
-        <div class="curioso-stat">
-          <div class="curioso-stat-label"><span>Incidentes de guardia por el buscador</span><span>-100%</span></div>
-          <div class="curioso-stat-track"><div class="curioso-stat-fill" style="--fill:100%; background:#6f9d7c;"></div></div>
-        </div>
-      </div>
-    </div>
-    <p style="margin-top:1rem;">
-      Así como en Supabase una tabla tiene columnas con un tipo de dato cada una, en Chroma cada elemento que
-      guardas dentro de una colección tiene internamente estos cuatro campos:
+      SoundFlow-Pro vive en el <strong>plan Free</strong> de Supabase. Conviene saber qué incluye, cuántos proyectos puedes tener y
+      cuándo se pausa, para que no te sorprenda al volver a la clase siguiente.
     </p>
     <div class="content-box" style="overflow-x:auto;">
       <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
-        <tr style="border-bottom:1px solid var(--border);">
-          <th style="text-align:left; padding:0.4rem;">Campo</th>
-          <th style="text-align:left; padding:0.4rem;">Tipo</th>
-          <th style="text-align:left; padding:0.4rem;">Qué guarda</th>
-        </tr>
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:0.4rem;"><code>id</code></td>
-          <td style="padding:0.4rem;">string</td>
-          <td style="padding:0.4rem;">Identificador único del elemento, tú lo defines (equivalente a la
-            llave primaria de una tabla).</td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:0.4rem;"><code>document</code></td>
-          <td style="padding:0.4rem;">string</td>
-          <td style="padding:0.4rem;">El texto original, por ejemplo la descripción emocional de la canción
-            (equivalente a tu columna <code>descripcion_emocional</code>).</td>
-        </tr>
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:0.4rem;"><code>embedding</code></td>
-          <td style="padding:0.4rem;">lista de floats</td>
-          <td style="padding:0.4rem;">El vector de 384 números. Si no se lo pasas tú, Chroma lo genera
-            automáticamente a partir del <code>document</code> (equivalente a tu columna
-            <code>embedding VECTOR(384)</code>).</td>
-        </tr>
-        <tr>
-          <td style="padding:0.4rem;"><code>metadata</code></td>
-          <td style="padding:0.4rem;">dict (diccionario)</td>
-          <td style="padding:0.4rem;">Datos extra opcionales, como título o artista, para filtrar resultados
-            (equivalente a tus demás columnas de texto y números).</td>
-        </tr>
+        <thead>
+          <tr style="border-bottom:2px solid var(--border);">
+            <th style="padding:0.45rem 0.6rem; text-align:left; color:var(--accent); font-size:0.82rem;"></th>
+            <th style="padding:0.45rem 0.6rem; text-align:left; color:var(--accent); font-size:0.82rem;">Free</th>
+            <th style="padding:0.45rem 0.6rem; text-align:left; color:var(--accent); font-size:0.82rem;">Pro</th>
+            <th style="padding:0.45rem 0.6rem; text-align:left; color:var(--accent); font-size:0.82rem;">Team</th>
+            <th style="padding:0.45rem 0.6rem; text-align:left; color:var(--accent); font-size:0.82rem;">Enterprise</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:0.45rem 0.6rem; vertical-align:top;"><strong>Precio</strong></td><td style="padding:0.45rem 0.6rem; vertical-align:top;">$0</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">desde $25 al mes</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">desde $599 al mes</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">A medida</td></tr>
+          <tr style="background:var(--bg);"><td style="padding:0.45rem 0.6rem; vertical-align:top;"><strong>Proyectos</strong></td><td style="padding:0.45rem 0.6rem; vertical-align:top;">2 activos (los pausados no cuentan)</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">El primero incluido; adicionales desde $10 al mes</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">El primero incluido; adicionales desde $10 al mes</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">A medida</td></tr>
+          <tr><td style="padding:0.45rem 0.6rem; vertical-align:top;"><strong>Pausa por inactividad</strong></td><td style="padding:0.45rem 0.6rem; vertical-align:top;">Sí, tras 1 semana</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">Nunca</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">Nunca</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">Nunca</td></tr>
+          <tr style="background:var(--bg);"><td style="padding:0.45rem 0.6rem; vertical-align:top;"><strong>Base de datos</strong></td><td style="padding:0.45rem 0.6rem; vertical-align:top;">500 MB por proyecto</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">8 GB por proyecto (luego $0,125 por GB)</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">8 GB por proyecto</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">A medida</td></tr>
+          <tr><td style="padding:0.45rem 0.6rem; vertical-align:top;"><strong>Usuarios activos al mes (MAU)</strong></td><td style="padding:0.45rem 0.6rem; vertical-align:top;">50.000</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">100.000</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">100.000</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">A medida</td></tr>
+          <tr style="background:var(--bg);"><td style="padding:0.45rem 0.6rem; vertical-align:top;"><strong>Salida de datos (egress)</strong></td><td style="padding:0.45rem 0.6rem; vertical-align:top;">5 GB</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">250 GB</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">250 GB</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">A medida</td></tr>
+          <tr><td style="padding:0.45rem 0.6rem; vertical-align:top;"><strong>Archivos (storage)</strong></td><td style="padding:0.45rem 0.6rem; vertical-align:top;">1 GB</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">100 GB</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">100 GB</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">A medida</td></tr>
+          <tr style="background:var(--bg);"><td style="padding:0.45rem 0.6rem; vertical-align:top;"><strong>Copias de seguridad</strong></td><td style="padding:0.45rem 0.6rem; vertical-align:top;">No incluidas</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">Diarias, 7 días</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">Diarias, 14 días</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">A medida</td></tr>
+          <tr><td style="padding:0.45rem 0.6rem; vertical-align:top;"><strong>Retención de logs</strong></td><td style="padding:0.45rem 0.6rem; vertical-align:top;">1 día</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">7 días</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">28 días</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">90 días</td></tr>
+          <tr style="background:var(--bg);"><td style="padding:0.45rem 0.6rem; vertical-align:top;"><strong>Soporte</strong></td><td style="padding:0.45rem 0.6rem; vertical-align:top;">Comunidad</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">Correo</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">Correo con SLA y prioridad</td><td style="padding:0.45rem 0.6rem; vertical-align:top;">Dedicado 24/7</td></tr>
+        </tbody>
       </table>
     </div>
-    <p style="margin-top:0.8rem; text-align:center; font-size:0.85rem; color:var(--text-dim);">
-      Así se ve, por dentro, un solo elemento guardado en la colección:
-    </p>
-    <svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg" style="max-width:340px; display:block; margin:0.4rem auto;">
-      <rect x="10" y="5" width="320" height="200" rx="10" fill="none" stroke="var(--border)" stroke-width="1.5"/>
-      <text x="170" y="24" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="var(--text-dim)">un elemento de la colección "canciones"</text>
-      <rect x="24" y="34" width="292" height="34" rx="6" fill="rgba(74,124,158,0.12)" stroke="#4a7c9e"/>
-      <text x="34" y="55" font-family="Consolas, monospace" font-size="11" fill="#4a7c9e">id</text>
-      <text x="90" y="55" font-family="Consolas, monospace" font-size="11" fill="var(--text-dim)">"1"</text>
-      <rect x="24" y="74" width="292" height="34" rx="6" fill="rgba(111,157,124,0.12)" stroke="#6f9d7c"/>
-      <text x="34" y="95" font-family="Consolas, monospace" font-size="11" fill="#6f9d7c">document</text>
-      <text x="110" y="95" font-family="Consolas, monospace" font-size="10.5" fill="var(--text-dim)">"Piano lento y triste..."</text>
-      <rect x="24" y="114" width="292" height="34" rx="6" fill="rgba(124,58,237,0.12)" stroke="#7c3aed"/>
-      <text x="34" y="135" font-family="Consolas, monospace" font-size="11" fill="#7c3aed">embedding</text>
-      <text x="118" y="135" font-family="Consolas, monospace" font-size="10.5" fill="var(--text-dim)">[0.12, -0.04, ...]</text>
-      <rect x="24" y="154" width="292" height="34" rx="6" fill="rgba(201,154,78,0.12)" stroke="#c99a4e"/>
-      <text x="34" y="175" font-family="Consolas, monospace" font-size="11" fill="#c99a4e">metadata</text>
-      <text x="105" y="175" font-family="Consolas, monospace" font-size="10.5" fill="var(--text-dim)">{"titulo": "Gris y Lluvioso"}</text>
-    </svg>
-    <p style="margin-top:0.8rem;">Así se ve crear una colección e insertar una canción:</p>
-    <div class="code-block" style="margin-top:0.6rem;">
-      <div class="code-block-header">
-        <span class="code-dot" style="background:#ff5f56"></span>
-        <span class="code-dot" style="background:#ffbd2e"></span>
-        <span class="code-dot" style="background:#27c93f"></span>
-        <span class="code-filename">terminal</span>
-        <button class="code-copy-btn" type="button">Copiar</button>
-      </div>
-      <pre><code>import chromadb
-cliente = chromadb.Client()
-coleccion = cliente.create_collection("canciones")
 
-# Insertar (Chroma puede generar el embedding por ti a partir del document)
-coleccion.add(
-    ids=["1"],
-    documents=["Piano lento y triste, ideal para noches de lluvia"],
-    metadatas=[{"titulo": "Gris y Lluvioso", "artista": "..."}]
-)
-
-# Buscar por similitud
-coleccion.query(query_texts=["algo melancólico"], n_results=5)</code></pre>
-    </div>
-    <div class="content-box" style="border-left:4px solid #7c3aed; margin-top:0.8rem;">
-      <p style="margin:0 0 0.5rem;"><strong>¿Qué modelo usa Chroma cuando no le pasas uno tú?</strong></p>
-      <p style="margin:0;">
-        Por defecto, Chroma genera esos embeddings con <code>all-MiniLM-L6-v2</code>, un modelo de
-        <code>sentence-transformers</code>, que corre en tu propia computadora sin necesitar API ni conexión a
-        internet. Lo eligieron como default por ser pequeño, rápido y con buena calidad general para
-        búsquedas semánticas en inglés, ideal para prototipos.
-      </p>
-      <p style="margin:0.6rem 0 0;">
-        Ese modelo por defecto está pensado sobre todo para inglés, así que si quieres usar otro (por ejemplo
-        uno multilingüe), tienes que indicárselo explícitamente al crear la colección, Chroma no lo detecta
-        ni lo cambia solo.
-      </p>
-    </div>
-    <p style="margin-top:0.8rem;">
-      Chroma también puede combinar la búsqueda por significado con un filtro exacto sobre la metadata, algo
-      parecido a lo que un <code>WHERE</code> haría en SQL junto a tu búsqueda por similitud:
-    </p>
-    <div class="code-block" style="margin-top:0.6rem;">
-      <div class="code-block-header">
-        <span class="code-dot" style="background:#ff5f56"></span>
-        <span class="code-dot" style="background:#ffbd2e"></span>
-        <span class="code-dot" style="background:#27c93f"></span>
-        <span class="code-filename">terminal</span>
-        <button class="code-copy-btn" type="button">Copiar</button>
+    <div class="concept-grid" style="grid-template-columns: 1fr 1fr; margin-top:0.8rem;">
+      <div class="concept-card">
+        <h4>Más sobre el plan Free</h4>
+        <p style="margin:0; font-size:0.85rem; color:var(--text-dim);">Solicitudes a la API ilimitadas, 500.000 invocaciones de Edge Functions, 200 conexiones simultáneas en Realtime,
+          archivos de hasta 50 MB y miembros de equipo ilimitados. Sin copias de seguridad automáticas.</p>
       </div>
-      <pre><code># Solo busca por similitud entre las canciones de un artista puntual
-coleccion.query(
-    query_texts=["algo melancólico"],
-    n_results=5,
-    where={"artista": "..."}
-)</code></pre>
-    </div>
-    <p style="margin:0.5rem 0 0; font-size:0.85rem; color:var(--text-dim);">
-      Es lo más cerca que Chroma llega de un JOIN, pero solo filtra sobre la metadata que guardaste junto al
-      vector, no puede combinar con otra tabla como sí hace pgvector dentro de PostgreSQL.
-    </p>
-
-    <div class="content-box" style="overflow-x:auto; margin-top:1rem;">
-      <p style="margin:0 0 0.6rem; font-weight:600; text-align:center;">Así quedaría SoundFlow-Pro si usaras Chroma en vez de Supabase + pgvector</p>
-      <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.5rem; justify-content:center;">
-        <div style="background:var(--accent-soft); border:1px solid var(--border); border-radius:8px; padding:0.5rem 0.8rem; font-size:0.82rem; text-align:center;">🧑‍💻<br>Usuario escribe una búsqueda</div>
-        <span style="color:var(--text-dim); font-size:1.1rem;">→</span>
-        <div style="background:var(--accent-soft); border:1px solid var(--border); border-radius:8px; padding:0.5rem 0.8rem; font-size:0.82rem; text-align:center;">🧠<br><code style="font-size:0.75rem;">model.encode()</code></div>
-        <span style="color:var(--text-dim); font-size:1.1rem;">→</span>
-        <div style="background:rgba(124,58,237,0.12); border:1px solid #7c3aed; border-radius:8px; padding:0.5rem 0.8rem; font-size:0.82rem; text-align:center; color:#5b3a99;">🎨<br><code style="font-size:0.75rem;">coleccion.query()</code></div>
-        <span style="color:var(--text-dim); font-size:1.1rem;">→</span>
-        <div style="background:#e9f2ec; border:1px solid #6f9d7c; border-radius:8px; padding:0.5rem 0.8rem; font-size:0.82rem; text-align:center; color:#3f5c47;">🎵<br>Canción recomendada + score</div>
+      <div class="concept-card">
+        <h4>Para este curso</h4>
+        <p style="margin:0; font-size:0.85rem; color:var(--text-dim);">500 MB sobran para las canciones y sus embeddings. Si ya tienes 2 proyectos activos en tu cuenta,
+          pausa o borra uno antes de crear <code>SoundFlow-Pro</code>.</p>
       </div>
-      <p style="margin:0.8rem 0 0; font-size:0.8rem; color:var(--text-dim);">
-        Todo pasa dentro del mismo script de Python, sin RPC ni SQL de por medio: no hay una función como
-        <code>buscar_canciones</code> en la base de datos, porque ya no hay una base de datos relacional
-        separada, <code>coleccion.query()</code> hace todo el trabajo (comparar vectores y devolver los más
-        parecidos) desde Chroma directamente.
-      </p>
-      <p style="margin:0.6rem 0 0; font-size:0.8rem; color:var(--text-dim);">
-        La diferencia clave frente a lo que ya construiste: aquí la canción, su descripción y su vector viven
-        solo dentro de la colección de Chroma. Si SoundFlow necesitara además usuarios, playlists o pagos,
-        esos datos tendrían que vivir en otra base de datos aparte (por ejemplo PostgreSQL), y tu código sería
-        el encargado de unir manualmente los resultados de ambas, en vez de un solo JOIN como con pgvector.
-      </p>
     </div>
+
+    <div class="content-box" style="margin-top:0.8rem; border-left:4px solid #d9822b;">
+      <p style="margin:0 0 0.4rem; font-weight:700; color:#b45309;">¿Cuándo se pausa mi proyecto y cómo lo reactivo?</p>
+      <ul style="margin:0; padding-left:1.2rem; font-size:0.9rem;">
+        <li style="margin-bottom:0.3rem;">Un proyecto Free se pausa cuando tiene <strong>muy poca actividad en la base de datos durante 7 días</strong>. Unas pocas consultas al día suelen bastar para evitarlo; solo abrir el dashboard no siempre alcanza.</li>
+        <li style="margin-bottom:0.3rem;">Supabase envía un <strong>correo de aviso</strong> cerca de una semana antes y otro cuando el proyecto ya se pausó.</li>
+        <li style="margin-bottom:0.3rem;">Para <strong>reanudarlo</strong>: dashboard, organización, tu proyecto y botón <strong>Resume project</strong>. Vuelve con sus datos y configuración. La documentación dice que se puede restaurar hasta 1 año después de la pausa.</li>
+        <li>Los proyectos pausados <strong>no cuentan</strong> contra el límite de 2 proyectos activos, y los planes de pago nunca se pausan.</li>
+      </ul>
+    </div>
+    <p style="margin-top:0.6rem; font-size:0.78rem; color:var(--text-dim);">
+      Datos tomados de supabase.com/pricing y de la documentación de Supabase (Project Pausing), noviembre de 2026. Los planes y límites pueden cambiar:
+      confírmalos en esas páginas.
+    </p>
   </div>
 
   <!-- ===================== QUIZ ===================== -->
