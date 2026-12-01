@@ -216,10 +216,25 @@ window.WEEK_CONTENT_7_1 = `
     <div class="activity-section-header">
       <h3>Desafío 1: El protocolo de suscripción Premium</h3>
     </div>
+    <div class="content-box" style="border-left:4px solid var(--accent); margin:0.6rem 0 0.8rem;">
+      <p style="margin:0 0 0.5rem;"><strong>Ruta del desafío, en 6 pasos</strong></p>
+      <ol style="margin:0; padding-left:1.3rem; font-size:0.9rem;">
+        <li>Crear las tablas <code>perfiles</code> e <code>historial_pagos</code></li>
+        <li>Conseguir tu Secret key y guardarla en el <code>.env</code></li>
+        <li>Crear el script <code>crear_usuarios_prueba.py</code></li>
+        <li>Ejecutar el script y verificar los datos</li>
+        <li>Crear la función <code>procesar_upgrade_premium</code></li>
+        <li>Probar el ROLLBACK forzando un error</li>
+      </ol>
+    </div>
     <p>
       Vas a construir el mecanismo real que evita que SoundFlow-AI le cobre a un usuario sin darle el plan
       Premium, o al revés. Primero, dos tablas relacionadas por <code>user_id</code>:
     </p>
+    <div style="display:flex; align-items:center; gap:0.6rem; margin:1.4rem 0 0.4rem;">
+      <span style="display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:30px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; font-size:0.9rem;">1</span>
+      <strong style="font-size:1.02rem; color:var(--accent);">Crear las tablas <code>perfiles</code> e <code>historial_pagos</code></strong>
+    </div>
     <p style="margin-top:0.6rem; font-size:0.85rem; color:var(--text-dim);">
       Esto se corre en el <strong>SQL Editor de Supabase</strong>, igual que hiciste con
       <code>canciones_vectoriales</code> en la Semana 6.
@@ -259,11 +274,17 @@ CREATE TABLE historial_pagos (
         usuario quede completo y funcional, listo para iniciar sesión de verdad más adelante.
       </p>
     </div>
+    <div style="display:flex; align-items:center; gap:0.6rem; margin:1.4rem 0 0.4rem;">
+      <span style="display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:30px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; font-size:0.9rem;">2</span>
+      <strong style="font-size:1.02rem; color:var(--accent);">Conseguir tu Secret key y guardarla en el <code>.env</code></strong>
+    </div>
     <p style="margin-top:0.8rem; font-size:0.85rem; color:var(--text-dim);">
-      Para esto necesitas la <code>service_role</code> key de tu proyecto (distinta a la que usas normalmente):
-      ve a <strong style="color:#b33a2e;">Project Settings → API Keys → service_role</strong> y copia esa llave
-      <strong style="color:#b33a2e;">(secreta)</strong>. Agrégala a tu <code>.env</code>, junto a las que ya
-      tienes:
+      Para esto necesitas la <strong>Secret key</strong> de tu proyecto (distinta a la publishable que usas
+      normalmente): ve a <strong style="color:#b33a2e;">Project Settings → API Keys</strong>, baja hasta la
+      sección <strong style="color:#b33a2e;">Secret keys</strong>, y en la fila <code>default</code> haz clic
+      en el ícono del ojo para verla y en el de copiar. Empieza por <code>sb_secret_</code>.
+      <strong style="color:#b33a2e;">Es secreta:</strong> nunca la subas a GitHub ni la compartas. Agrégala a tu
+      <code>.env</code>, junto a las que ya tienes:
     </p>
     <div class="code-block" style="margin-top:0.6rem;">
       <div class="code-block-header">
@@ -273,12 +294,16 @@ CREATE TABLE historial_pagos (
         <span class="code-filename">.env</span>
         <button class="code-copy-btn" type="button">Copiar</button>
       </div>
-      <pre><code>SUPABASE_SERVICE_ROLE_KEY=tu_service_role_key_secreta</code></pre>
+      <pre><code>SUPABASE_SECRET_KEY=tu_secret_key_que_empieza_por_sb_secret</code></pre>
     </div>
     <p style="margin-top:0.6rem; font-size:0.85rem; color:var(--text-dim);">
-      Esa línea es una variable de entorno que guarda la <strong>service role key</strong> de Supabase, la
-      llave "maestra" de tu proyecto.
+      Esa línea es una variable de entorno que guarda la <strong>Secret key</strong> de Supabase, la
+      llave "maestra" de tu proyecto (antes se llamaba <code>service_role</code>).
     </p>
+    <div style="display:flex; align-items:center; gap:0.6rem; margin:1.4rem 0 0.4rem;">
+      <span style="display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:30px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; font-size:0.9rem;">3</span>
+      <strong style="font-size:1.02rem; color:var(--accent);">Crear el script <code>crear_usuarios_prueba.py</code></strong>
+    </div>
     <p style="margin-top:0.6rem;">
       Ahora vamos a crear 10 usuarios reales usando la API de administración, asignarles su plan (5 premium, 5
       gratis) y su fila en <code>perfiles</code>, y registrar el pago correspondiente en
@@ -300,9 +325,9 @@ from supabase import create_client  <span style="color:#6f9d7c;"># función que 
 load_dotenv()  <span style="color:#6f9d7c;"># lee tu archivo .env y deja sus variables disponibles para el resto del script</span>
 
 url = os.environ.get("SUPABASE_URL")  <span style="color:#6f9d7c;"># saca del .env la URL de tu proyecto y la guarda en url</span>
-service_role_key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY")  <span style="color:#6f9d7c;"># igual, pero con la llave de administrador</span>
+secret_key = os.environ.get("SUPABASE_SECRET_KEY")  <span style="color:#6f9d7c;"># igual, pero con la llave de administrador</span>
 
-admin = create_client(url, service_role_key)  <span style="color:#6f9d7c;"># crea el cliente especial de administrador, con esa URL y esa llave</span>
+admin = create_client(url, secret_key)  <span style="color:#6f9d7c;"># crea el cliente especial de administrador, con esa URL y esa llave</span>
 
 usuarios_creados = []  <span style="color:#6f9d7c;"># lista vacía donde vas a guardar los datos de cada usuario, para usarlos después</span>
 
@@ -324,6 +349,10 @@ pagos = [{"user_id": u["user_id"], "monto": 29900} for u in usuarios_creados if 
 admin.table("historial_pagos").insert(pagos).execute()  <span style="color:#6f9d7c;"># inserta esos pagos en historial_pagos</span>
 
 print("Listo: 10 usuarios de prueba (5 premium, 5 gratis) con sus perfiles y pagos.")  <span style="color:#6f9d7c;"># mensaje final de confirmación</span></code></pre>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.6rem; margin:1.4rem 0 0.4rem;">
+      <span style="display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:30px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; font-size:0.9rem;">4</span>
+      <strong style="font-size:1.02rem; color:var(--accent);">Ejecutar el script y verificar los datos</strong>
     </div>
     <p style="margin-top:0.6rem; font-size:0.85rem; color:var(--text-dim);">
       Ejecútalo una sola vez desde la terminal: <code>python crear_usuarios_prueba.py</code>. Después revisa en
@@ -349,6 +378,10 @@ print("Listo: 10 usuarios de prueba (5 premium, 5 gratis) con sus perfiles y pag
 DELETE FROM perfiles;
 DELETE FROM auth.users WHERE email LIKE '%@soundflow.test';</code></pre>
       </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.6rem; margin:1.4rem 0 0.4rem;">
+      <span style="display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:30px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; font-size:0.9rem;">5</span>
+      <strong style="font-size:1.02rem; color:var(--accent);">Crear la función <code>procesar_upgrade_premium</code></strong>
     </div>
     <p style="margin-top:0.8rem;">
       Ahora vamos a construir una función SQL que hace las dos acciones (insertar el pago y actualizar el
@@ -402,18 +435,6 @@ $$ LANGUAGE plpgsql SECURITY DEFINER;</code></pre>
       </p>
     </div>
     <div class="content-box" style="border-left:4px solid #c99a4e; margin-top:0.8rem;">
-      <p style="margin:0 0 0.5rem;"><strong>Por qué lleva <code style="color:#b33a2e;">SECURITY DEFINER</code></strong></p>
-      <p style="margin:0;">
-        En la Semana anterior activaste RLS en <code>historial_pagos</code>, pero solo creaste una política de
-        <code>SELECT</code> (quién puede leer), no de <code>INSERT</code>. Si llamas esta función desde Python
-        (como usuario normal), Postgres aplica RLS y bloquea el <code style="color:#b33a2e;">INSERT</code> con el
-        error <code style="color:#b33a2e;">new row violates row-level security policy</code>, aunque sea tu
-        propio pago. <code>SECURITY DEFINER</code> hace que la función corra con los permisos de quien la creó
-        (tú, el dueño), saltándose esa restricción, igual que un proceso de pagos real: el usuario no inserta
-        directamente en la tabla, es la función de confianza la que lo hace por él.
-      </p>
-    </div>
-    <div class="content-box" style="border-left:4px solid #c99a4e; margin-top:0.8rem;">
       <p style="margin:0 0 0.5rem;"><strong>Para la sustentación final: el mismo error, pero desde Python</strong></p>
       <p style="margin:0;">
         En la Semana 8 vas a demostrar esta atomicidad en vivo, igual que abajo, pero corriendo la función
@@ -423,6 +444,10 @@ $$ LANGUAGE plpgsql SECURITY DEFINER;</code></pre>
         error de Foreign Key ocurre solo, de forma inmediata y 100% repetible, y lo vas a ver salir como una
         excepción en tu propia terminal.
       </p>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.6rem; margin:1.4rem 0 0.4rem;">
+      <span style="display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:30px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; font-size:0.9rem;">6</span>
+      <strong style="font-size:1.02rem; color:var(--accent);">Probar el ROLLBACK forzando un error</strong>
     </div>
     <p style="margin-top:0.8rem;">
       Para comprobarlo, fuerza el error a propósito desde el <strong style="color:#b33a2e;">SQL Editor</strong>,
@@ -473,173 +498,10 @@ CONTEXT: PL/pgSQL function procesar_upgrade_premium(uuid,numeric) line 11 at RAI
     </p>
   </div>
 
-  <!-- ===================== 6. DESAFÍO 2A: SQL INJECTION ===================== -->
-  <div class="activity-section">
-    <div class="activity-section-header">
-      <h3>Desafío 2, parte A: Prevención de SQL Injection</h3>
-    </div>
-    <p>
-      SQL Injection es un ataque donde alguien escribe, en un campo normal de tu aplicación (un buscador, un
-      formulario de login), fragmentos de código SQL disfrazados de texto, con la intención de que tu propia
-      base de datos los ejecute como si fueran una instrucción legítima tuya.
-    </p>
-    <div class="content-box" style="border-left:4px solid #b33a2e;">
-      <p style="margin:0 0 0.5rem;"><strong>Código vulnerable: nunca construyas SQL concatenando texto</strong></p>
-      <p style="margin:0 0 0.6rem;">
-        Cuando tu código arma la consulta pegando directamente lo que escribió el usuario, la base de datos ya
-        no puede distinguir <strong style="color:#b33a2e;">"esto es un dato"</strong> de
-        <strong style="color:#b33a2e;">"esto es una instrucción"</strong>. Todo lo que llega dentro del texto
-        final se lee y se ejecuta como si fuera parte del mismo comando SQL, sin importar la intención con la
-        que se escribió.
-      </p>
-      <p style="margin:0 0 0.4rem; font-size:0.85rem; color:var(--text-dim);">
-        En SoundFlow-AI, <code style="color:#b33a2e;">user_id</code> es un
-        <strong style="color:#b33a2e;">UUID</strong>: un valor de 128 bits representado como 32 dígitos
-        hexadecimales agrupados así: <code>8-4-4-4-12</code>, por ejemplo
-        <code style="color:#b33a2e;">3fa85f64-5717-4562-b3fc-2c963f66afa6</code>.
-      </p>
-      <ul style="margin:0 0 0.4rem; padding-left:1.2rem; font-size:0.85rem; color:var(--text-dim);">
-        <li>Número entero: sin comillas, <code>WHERE id = 42</code>.</li>
-        <li>UUID: tiene letras y guiones, así que va <strong>entre comillas simples</strong>:
-          <code>WHERE user_id = '3fa85f64-...'</code>.</li>
-      </ul>
-      <p style="margin:0 0 0.4rem; font-size:0.85rem; color:var(--text-dim);">
-        Por eso tu código arma la consulta así:
-      </p>
-      <div style="background:var(--bg-card); border:1px dashed #b33a2e; border-radius:6px; padding:0.5rem 0.7rem; font-family:Consolas, monospace; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.6rem;">
-        consulta = f"SELECT * FROM perfiles WHERE user_id = '{id_usuario}'"
-      </div>
-      <p style="margin:0 0 0.4rem; font-size:0.85rem; color:var(--text-dim);">
-        Como el valor va entre comillas, un ataque como <code style="color:#b33a2e;">1; DROP TABLE canciones;</code> no
-        funciona tal cual, primero hay que "cerrar" esa comilla. Si el usuario escribe
-        <code style="color:#b33a2e;">' ; DROP TABLE canciones; --</code> en vez de un UUID real, el texto que se
-        termina enviando a la base de datos es literalmente:
-      </p>
-      <div style="background:var(--bg-card); border:1px dashed #b33a2e; border-radius:6px; padding:0.5rem 0.7rem; font-family:Consolas, monospace; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.6rem;">
-        SELECT * FROM perfiles WHERE user_id = '<span style="color:#b33a2e;">'; DROP TABLE canciones; --</span>'
-      </div>
-      <p style="margin:0;">
-        La primera comilla que puso el atacante cierra la que abrió tu código, dejando un
-        <code>user_id = ''</code> vacío y válido; el <code>--</code> al final convierte la comilla sobrante en
-        un comentario, para que no rompa la sintaxis. Entre medio queda una
-        <strong style="color:#b33a2e;">segunda instrucción completa, separada por punto y coma</strong>, que tú
-        nunca escribiste, y que PostgreSQL ejecuta igual porque para el motor todo eso es simplemente texto SQL
-        válido, sin forma de saber que la segunda mitad vino de un usuario y no de tu programa.
-      </p>
-    </div>
-    <div class="code-block" style="margin-top:0.6rem;">
-      <div class="code-block-header">
-        <span class="code-dot" style="background:#ff5f56"></span>
-        <span class="code-dot" style="background:#ffbd2e"></span>
-        <span class="code-dot" style="background:#27c93f"></span>
-        <span class="code-filename">vulnerable.py</span>
-        <button class="code-copy-btn" type="button">Copiar</button>
-      </div>
-      <pre><code># VULNERABLE
-id_usuario = input("Ingresa tu user_id: ")
-consulta = f"SELECT * FROM perfiles WHERE user_id = <span style="color:#5b7c99;">'</span><span style="color:#7c3aed;">{id_usuario}</span><span style="color:#5b7c99;">'</span>"
-# Si el usuario escribe: ' ; DROP TABLE canciones; --
-# la consulta final ejecuta AMBAS instrucciones.</code></pre>
-    </div>
-    <p style="margin-top:0.5rem; font-size:0.8rem; color:var(--text-dim);">
-      En <span style="color:#5b7c99;">azul</span>, las comillas que escribes tú, a mano, en tu propio código.
-      En <span style="color:#7c3aed;">morado</span>, el hueco donde se inserta tal cual lo que haya escrito el
-      usuario, sin revisar ni proteger nada.
-    </p>
-    <div style="background:var(--bg-card); border:1px dashed #b33a2e; border-radius:6px; padding:0.5rem 0.7rem; font-family:Consolas, monospace; font-size:0.78rem; color:var(--text-dim); margin-top:0.6rem;">
-      SELECT * FROM perfiles WHERE user_id = ''<span style="color:#b33a2e;"> ; DROP TABLE canciones; --</span>'
-    </div>
-    <p style="margin:0.6rem 0 0.4rem; font-size:0.85rem; color:var(--text-dim);">
-      Así la lee PostgreSQL, carácter por carácter:
-    </p>
-    <ol style="margin:0 0 0.4rem; padding-left:1.2rem; font-size:0.85rem; color:var(--text-dim);">
-      <li>La 1ª comilla la pone tu código (la plantilla), y abre el valor de <code>user_id</code>.</li>
-      <li>La 2ª comilla es la que escribió el atacante, pegada justo después. El motor mira el siguiente
-        carácter para ver si es otra comilla (lo que significaría "esto es un dato, sigue el texto"), pero lo
-        que sigue es un espacio, no una comilla. Como no hay comilla doble, se lee como el cierre del valor.</li>
-      <li>El valor de <code>user_id</code> queda vacío (<code>''</code>), porque no hubo ningún carácter real
-        entre esas dos comillas.</li>
-      <li>Justo después de ese cierre, el <code>;</code> le dice a SQL "aquí termina esta instrucción". Todo lo
-        que sigue ya no es parte del <code>SELECT</code>, es un comando nuevo:
-        <code style="color:#b33a2e;">DROP TABLE canciones;</code></li>
-      <li>PostgreSQL lo ejecuta sin problema, porque para el motor son dos instrucciones válidas y separadas,
-        una detrás de otra.</li>
-      <li>El <code>--</code> final convierte la comilla sobrante (la que tu propio código puso para cerrar el
-        f-string) en un comentario, para que no cause un error de sintaxis.</li>
-    </ol>
-    <p style="margin-top:0.8rem;">
-      La defensa se llama <strong>consultas parametrizadas</strong>: en vez de pegar el valor directamente en
-      el texto de la consulta, se lo pasas por separado, y es la librería la que se encarga de tratarlo
-      siempre como un simple valor (nunca como código ejecutable), sin importar qué escriba el usuario.
-    </p>
-    <div class="code-block" style="margin-top:0.6rem;">
-      <div class="code-block-header">
-        <span class="code-dot" style="background:#ff5f56"></span>
-        <span class="code-dot" style="background:#ffbd2e"></span>
-        <span class="code-dot" style="background:#27c93f"></span>
-        <span class="code-filename">seguro.py</span>
-        <button class="code-copy-btn" type="button">Copiar</button>
-      </div>
-      <pre><code># SEGURO: el cliente de Supabase ya viene "vacunado"
-id_usuario = input("Ingresa tu user_id: ")
-resultado = supabase.table("perfiles").select("*").eq("user_id", <span style="color:#7c3aed;">id_usuario</span>).execute()
-# El método .eq() nunca interpreta id_usuario como código SQL,
-# lo trata siempre como un valor plano, sin importar qué contenga.</code></pre>
-    </div>
-    <p style="margin-top:0.5rem; font-size:0.8rem; color:var(--text-dim);">
-      Aquí no hay comillas que tú escribas: <code>"user_id"</code> es solo el nombre fijo de la columna. En
-      <span style="color:#7c3aed;">morado</span>, lo que escribió el usuario, ahora entregado por separado como
-      argumento, no pegado dentro de un texto; es la librería quien lo rodea de comillas y lo escapa
-      internamente antes de enviarlo.
-    </p>
-    <p style="margin:0.6rem 0 0.4rem; font-size:0.85rem; color:var(--text-dim);">
-      Fíjate en <code style="color:#b33a2e;">.eq("user_id", id_usuario)</code>: <code>id_usuario</code> ya no se pega
-      dentro de un texto de consulta como hacía el f-string, sino que se pasa aparte, como argumento. Con eso,
-      el cliente de Supabase lo trata como puro dato, nunca como código SQL: si trae una comilla, la escapa
-      automáticamente antes de enviarla. Esa protección la aplica siempre la librería, sin que tengas que
-      hacer nada extra.
-    </p>
-    <div style="background:var(--bg-card); border:1px dashed #6f9d7c; border-radius:6px; padding:0.5rem 0.7rem; font-family:Consolas, monospace; font-size:0.78rem; color:var(--text-dim); margin-top:0.6rem;">
-      SELECT * FROM perfiles WHERE user_id = ''<span style="color:#7c3aed;">' ; DROP TABLE canciones; --</span>'
-    </div>
-    <p style="margin:0.6rem 0 0.4rem; font-size:0.85rem; color:var(--text-dim);">
-      Así la lee PostgreSQL, carácter por carácter:
-    </p>
-    <ol style="margin:0 0 0.4rem; padding-left:1.2rem; font-size:0.85rem; color:var(--text-dim);">
-      <li>El atacante escribe una comilla simple para intentar "cerrar" el valor de <code>user_id</code>.</li>
-      <li>Supabase la duplica antes de enviarla: <code>''</code>.</li>
-      <li>PostgreSQL, al ver esas dos comillas seguidas dentro del valor, no las lee como "aquí se cierra el
-        string": las lee como "esto es un carácter literal (una comilla) que forma parte del texto, sigue el
-        mismo valor".</li>
-      <li>Por eso todo lo que el atacante escribió después, marcado en
-        <span style="color:#7c3aed;">morado</span> (incluido su <code>;</code> y su
-        <code style="color:#7c3aed;">DROP TABLE canciones;</code>), queda atrapado dentro de ese mismo valor
-        de texto, en vez de convertirse en una instrucción SQL nueva. La búsqueda simplemente no encuentra
-        ningún perfil con ese id, y ninguna tabla se borra.</li>
-    </ol>
-    <p style="margin-top:0.8rem; font-size:0.85rem; color:var(--text-dim);">
-      El reto de esta parte no es escribir código nuevo, es <strong>auditar</strong> tu propio
-      <code style="color:#b33a2e;">buscar_musica.py</code> e <code style="color:#b33a2e;">insertar_canciones.py</code> de las semanas anteriores y
-      confirmar que ninguna consulta arma texto SQL con f-strings a partir de algo que escribió un usuario.
-    </p>
-    <div class="content-box" style="border-left:4px solid #b33a2e; margin-top:0.8rem;">
-      <p style="margin:0 0 0.6rem;"><strong style="color:#b33a2e;">Qué debes entregar en esta parte</strong></p>
-      <p style="margin:0 0 0.4rem;">
-        <strong style="color:#b33a2e;">1. Audita tu código:</strong> revisa tus archivos que arman consultas y
-        corrige cualquier valor de usuario pegado con f-string, <code>.format()</code> o <code>+</code>, usando
-        el patrón de <code>seguro.py</code>.
-      </p>
-      <p style="margin:0;">
-        <strong style="color:#b33a2e;">2. Explica por qué funciona:</strong> en tu informe, di brevemente por
-        qué un valor pasado como parámetro siempre se trata como dato, nunca como código SQL.
-      </p>
-    </div>
-  </div>
-
   <!-- ===================== 7. DESAFÍO 2B: RLS ===================== -->
   <div class="activity-section">
     <div class="activity-section-header">
-      <h3>Desafío 2, parte B: Row-Level Security (RLS, Seguridad a Nivel de Fila)</h3>
+      <h3>Desafío 2: Row-Level Security (RLS, Seguridad a Nivel de Fila)</h3>
     </div>
     <p>
       RLS es una capa de seguridad que vive dentro de la propia base de datos, no en tu código Python. Es un
@@ -828,7 +690,9 @@ print("Filas devueltas:", resultado.data)</code></pre>
           error de Python, porque RLS simplemente filtra esa fila como si no existiera para tu usuario.</li>
         <li>Eso solo confirma que no viste la fila, no que fue <strong>bloqueada</strong> (podría ser que ese
           <code>user_id</code> simplemente no existe). La prueba real está en el Dashboard de Supabase: ve a
-          <strong>Logs</strong> (en el menú lateral) y busca esa petición a <code>/rest/v1/perfiles</code>.</li>
+          <strong>Logs</strong> (en el menú lateral), entra a <strong>API Gateway</strong> y busca esa petición a
+          <code>/rest/v1/perfiles</code>. En la opción <strong>Method</strong> selecciona
+          <code style="color:#b33a2e;">GET</code> para ver solo las lecturas y encontrarla más fácil.</li>
         <li><code>200</code> exitosos: es justo la prueba de que RLS funciona, la petición pasa pero la fila
           queda filtrada.</li>
         <li><code>400</code> error: no tiene que ver con RLS, normalmente significa que el <code>user_id</code>

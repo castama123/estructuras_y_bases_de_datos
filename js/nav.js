@@ -547,7 +547,7 @@ document.addEventListener('click', (e) => {
       const status = wrap.querySelector('.ruleta-status');
       if (status) {
         status.textContent = restantes > 0
-          ? `Quedan ${restantes} equipo${restantes === 1 ? '' : 's'} por sortear.`
+          ? `Quedan ${restantes} estudiante${restantes === 1 ? '' : 's'} por sortear.`
           : '¡Sorteo completo! El orden final quedó en la tabla de arriba.';
       }
 
@@ -573,7 +573,7 @@ document.addEventListener('click', (e) => {
 
     const total = wrap.querySelectorAll('.ruleta-slice').length;
     const status = wrap.querySelector('.ruleta-status');
-    if (status) status.textContent = `Quedan ${total} equipo${total === 1 ? '' : 's'} por sortear.`;
+    if (status) status.textContent = `Quedan ${total} estudiante${total === 1 ? '' : 's'} por sortear.`;
 
     const spinBtn = wrap.querySelector('.ruleta-spin-btn');
     if (spinBtn) spinBtn.disabled = false;

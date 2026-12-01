@@ -507,34 +507,39 @@ window.WEEK_CONTENT_8_1 = `
   <!-- ===================== 5. CÓMO SE REPARTE EL TIEMPO ===================== -->
   <div class="activity-section">
     <div class="activity-section-header">
-      <h3>Cómo se reparte el tiempo: no todos los equipos duran lo mismo</h3>
+      <h3>Cómo se reparte el tiempo: 10 minutos por estudiante</h3>
     </div>
     <p>
-      Como en las cuatro cámaras <strong>todos deben exponer</strong>, un equipo de 1 o 2 personas
-      necesita menos tiempo que uno de 3 o más. Por eso el bloque no es fijo, depende de cuántos son:
+      Como cada estudiante participa de forma <strong>individual</strong> y debe pasar por las cuatro
+      cámaras, a cada uno le corresponde un bloque fijo de <strong>10 minutos</strong>:
     </p>
     <div class="concept-grid" style="grid-template-columns: 1fr 1fr;">
       <div class="concept-card">
-        <h4 style="color:var(--accent);">Equipos de 1 o 2 personas: 15 min</h4>
+        <h4 style="color:var(--accent);">Cada estudiante: 10 min</h4>
         <p style="margin:0; font-size:0.85rem; color:var(--text-dim); line-height:1.8;">
-          0 a 9 min: Cámaras 1, 2 y 3<br>
-          9 a 12 min: Cámara 4<br>
-          12 a 15 min: retroalimentación y cambio
+          0 a 6 min: Cámaras 1, 2 y 3<br>
+          6 a 9 min: Cámara 4<br>
+          9 a 10 min: retroalimentación y cambio
         </p>
       </div>
       <div class="concept-card">
-        <h4 style="color:var(--accent);">Equipos de 3 o 4 personas: 20 min</h4>
+        <h4 style="color:var(--accent);">Los 7 estudiantes del curso</h4>
         <p style="margin:0; font-size:0.85rem; color:var(--text-dim); line-height:1.8;">
-          0 a 12 min: Cámaras 1, 2 y 3<br>
-          12 a 16 min: Cámara 4<br>
-          16 a 20 min: retroalimentación y cambio
+          Johannes Andrés Barrios Raveles<br>
+          Javier Andrés Berrocal Alvarez<br>
+          Jacob Manuel Camacho Acosta<br>
+          Daniel Navarro Bello<br>
+          Jhon Alonso Penaranda Reyes<br>
+          Juana Iris Rios Morelos<br>
+          Deibis Zuluaga Baena
         </p>
       </div>
     </div>
     <p style="margin-top:0.6rem; font-size:0.85rem; color:var(--text-dim);">
-      Lo que se evalúa, de fondo, es lo mismo en las cuatro cámaras sin importar el tamaño del equipo:
-      la argumentación técnica, el rigor académico, el trabajo en equipo y el desempeño individual al
-      resolver el reto, como conclusión de todo el Journey Map del núcleo.
+      Entre un estudiante y el siguiente hay un margen de 5 minutos, así que las sustentaciones van de
+      6:15 p.m. a cerca de las 8:00 p.m. Lo que se evalúa, de fondo, es lo mismo en las cuatro cámaras:
+      la argumentación técnica, el rigor académico y el desempeño individual al resolver el reto, como
+      conclusión de todo el Journey Map del núcleo.
     </p>
   </div>
 
@@ -544,9 +549,9 @@ window.WEEK_CONTENT_8_1 = `
       <h3>Sorteo del orden: gira la ruleta</h3>
     </div>
     <p>
-      Cada giro elige un equipo al azar y lo ubica en el orden de presentación del martes; la ruleta
+      Cada giro elige un estudiante al azar y lo ubica en el orden de presentación del martes; la ruleta
       calcula la hora exacta de cada uno sumando lo que ya duraron los que salieron antes que él, más
-      el margen de 5 minutos por equipo. Gírala en clase para que el orden quede definido frente a
+      el margen de 5 minutos por estudiante. Gírala en clase para que el orden quede definido frente a
       todos.
     </p>
     <div class="ruleta-wrap" style="max-width:980px; margin:0.8rem auto 0; text-align:center;">
@@ -555,33 +560,27 @@ window.WEEK_CONTENT_8_1 = `
           <svg class="ruleta-svg" viewBox="0 0 300 320" style="width:100%; max-width:280px; display:block; margin:0 auto;">
             <polygon points="140,15 160,15 150,0" fill="var(--text)"></polygon>
             <g class="ruleta-disco" style="transform-origin:150px 160px; transition:transform 3.2s cubic-bezier(0.17,0.67,0.35,1);">
-              <path class="ruleta-slice" data-index="0" data-duracion="15" data-grupo="Grupo 1: Jhordan y Emmanuel" d="M150,160 L150,20 A140,140 0 0,1 232.29,46.74 Z" fill="#5b7c99"></path>
-              <path class="ruleta-slice" data-index="1" data-duracion="15" data-grupo="Grupo 2: Carlos y Guillermo" d="M150,160 L232.29,46.74 A140,140 0 0,1 283.15,116.74 Z" fill="#c99a4e"></path>
-              <path class="ruleta-slice" data-index="2" data-duracion="15" data-grupo="Grupo 3: Santiago y César" d="M150,160 L283.15,116.74 A140,140 0 0,1 283.15,203.26 Z" fill="#b33a2e"></path>
-              <path class="ruleta-slice" data-index="3" data-duracion="20" data-grupo="Grupo 4: Mónica, Jadilson, Isabel y Ricardo" d="M150,160 L283.15,203.26 A140,140 0 0,1 232.29,273.26 Z" fill="#6f9d7c"></path>
-              <path class="ruleta-slice" data-index="4" data-duracion="15" data-grupo="Grupo 5: Juan Manuel" d="M150,160 L232.29,273.26 A140,140 0 0,1 150,300 Z" fill="#7c3aed"></path>
-              <path class="ruleta-slice" data-index="5" data-duracion="15" data-grupo="Grupo 6: Andrés Felipe" d="M150,160 L150,300 A140,140 0 0,1 67.71,273.26 Z" fill="#5b7c99"></path>
-              <path class="ruleta-slice" data-index="6" data-duracion="15" data-grupo="Grupo 7: Arnold" d="M150,160 L67.71,273.26 A140,140 0 0,1 16.85,203.26 Z" fill="#c99a4e"></path>
-              <path class="ruleta-slice" data-index="7" data-duracion="15" data-grupo="Grupo 8: Heyller" d="M150,160 L16.85,203.26 A140,140 0 0,1 16.85,116.74 Z" fill="#b33a2e"></path>
-              <path class="ruleta-slice" data-index="8" data-duracion="15" data-grupo="Grupo 9: Juan Camilo" d="M150,160 L16.85,116.74 A140,140 0 0,1 67.71,46.74 Z" fill="#6f9d7c"></path>
-              <path class="ruleta-slice" data-index="9" data-duracion="15" data-grupo="Grupo 10: Chakiba" d="M150,160 L67.71,46.74 A140,140 0 0,1 150,20 Z" fill="#7c3aed"></path>
-              <text x="179.36" y="69.65" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#fff">1</text>
-              <text x="226.86" y="104.16" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#fff">2</text>
-              <text x="245" y="160" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#fff">3</text>
-              <text x="226.86" y="215.84" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#fff">4</text>
-              <text x="179.36" y="250.35" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#fff">5</text>
-              <text x="120.64" y="250.35" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#fff">6</text>
-              <text x="73.14" y="215.84" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#fff">7</text>
-              <text x="55" y="160" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#fff">8</text>
-              <text x="73.14" y="104.16" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#fff">9</text>
-              <text x="120.64" y="69.65" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#fff">10</text>
+              <path class="ruleta-slice" data-index="0" data-duracion="10" data-grupo="1: Johannes Andrés Barrios Raveles" d="M150,160 L150.00,20.00 A140,140 0 0,1 259.46,72.71 Z" fill="#5b7c99"></path>
+              <path class="ruleta-slice" data-index="1" data-duracion="10" data-grupo="2: Javier Andrés Berrocal Alvarez" d="M150,160 L259.46,72.71 A140,140 0 0,1 286.49,191.15 Z" fill="#c99a4e"></path>
+              <path class="ruleta-slice" data-index="2" data-duracion="10" data-grupo="3: Jacob Manuel Camacho Acosta" d="M150,160 L286.49,191.15 A140,140 0 0,1 210.74,286.14 Z" fill="#b33a2e"></path>
+              <path class="ruleta-slice" data-index="3" data-duracion="10" data-grupo="4: Daniel Navarro Bello" d="M150,160 L210.74,286.14 A140,140 0 0,1 89.26,286.14 Z" fill="#6f9d7c"></path>
+              <path class="ruleta-slice" data-index="4" data-duracion="10" data-grupo="5: Jhon Alonso Penaranda Reyes" d="M150,160 L89.26,286.14 A140,140 0 0,1 13.51,191.15 Z" fill="#7c3aed"></path>
+              <path class="ruleta-slice" data-index="5" data-duracion="10" data-grupo="6: Juana Iris Rios Morelos" d="M150,160 L13.51,191.15 A140,140 0 0,1 40.54,72.71 Z" fill="#5b7c99"></path>
+              <path class="ruleta-slice" data-index="6" data-duracion="10" data-grupo="7: Deibis Zuluaga Baena" d="M150,160 L40.54,72.71 A140,140 0 0,1 150.00,20.00 Z" fill="#c99a4e"></path>
+              <text x="191.22" y="79.41" text-anchor="middle" dominant-baseline="middle" font-family="Consolas, monospace" font-size="14" fill="#fff">1</text>
+              <text x="242.62" y="143.86" text-anchor="middle" dominant-baseline="middle" font-family="Consolas, monospace" font-size="14" fill="#fff">2</text>
+              <text x="224.27" y="224.23" text-anchor="middle" dominant-baseline="middle" font-family="Consolas, monospace" font-size="14" fill="#fff">3</text>
+              <text x="150.00" y="260.00" text-anchor="middle" dominant-baseline="middle" font-family="Consolas, monospace" font-size="14" fill="#fff">4</text>
+              <text x="75.73" y="224.23" text-anchor="middle" dominant-baseline="middle" font-family="Consolas, monospace" font-size="14" fill="#fff">5</text>
+              <text x="57.38" y="143.86" text-anchor="middle" dominant-baseline="middle" font-family="Consolas, monospace" font-size="14" fill="#fff">6</text>
+              <text x="108.78" y="79.41" text-anchor="middle" dominant-baseline="middle" font-family="Consolas, monospace" font-size="14" fill="#fff">7</text>
               <circle cx="150" cy="160" r="24" fill="var(--bg-card)" stroke="var(--border)" stroke-width="2"></circle>
             </g>
           </svg>
           <div style="text-align:center;">
             <button class="ruleta-spin-btn" type="button" style="margin-top:0.6rem; padding:0.5rem 1.2rem; border-radius:8px; border:1px solid var(--accent); background:var(--accent-soft); color:var(--text); font-family:inherit; font-size:0.9rem; cursor:pointer;">Girar la ruleta</button>
             <button class="ruleta-reset-btn" type="button" style="margin-top:0.6rem; margin-left:0.5rem; padding:0.5rem 1.2rem; border-radius:8px; border:1px solid var(--border); background:transparent; color:var(--text-dim); font-family:inherit; font-size:0.85rem; cursor:pointer;">Reiniciar ruleta</button>
-            <p class="ruleta-status" style="margin:0.6rem 0 0; font-size:0.85rem; color:var(--text-dim);">Quedan 10 equipos por sortear.</p>
+            <p class="ruleta-status" style="margin:0.6rem 0 0; font-size:0.85rem; color:var(--text-dim);">Quedan 7 estudiantes por sortear.</p>
           </div>
         </div>
         <div style="flex:1 1 420px; min-width:340px;">
@@ -590,7 +589,7 @@ window.WEEK_CONTENT_8_1 = `
             <thead>
               <tr>
                 <th style="text-align:left; padding:0.5rem 0.6rem; border-bottom:1px solid var(--border); color:var(--text-dim); width:2.2rem;">#</th>
-                <th style="text-align:left; padding:0.5rem 0.6rem; border-bottom:1px solid var(--border); color:var(--text-dim);">Equipo</th>
+                <th style="text-align:left; padding:0.5rem 0.6rem; border-bottom:1px solid var(--border); color:var(--text-dim);">Estudiante</th>
                 <th style="text-align:left; padding:0.5rem 0.6rem; border-bottom:1px solid var(--border); color:var(--text-dim); white-space:nowrap;">Hora</th>
               </tr>
             </thead>
@@ -598,18 +597,15 @@ window.WEEK_CONTENT_8_1 = `
           </table>
         </div>
       </div>
-      <p style="margin:1rem 0 0.4rem; font-size:0.85rem; color:var(--text-dim); font-weight:bold; text-align:left;">Equipos en juego</p>
-      <ul style="margin:0; padding:0; list-style:none; font-size:0.85rem; color:var(--text-dim); line-height:1.9; text-align:left; columns:4; column-gap:1.2rem;">
-        <li><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#5b7c99; margin-right:0.4rem;"></span>1. Jhordan y Emmanuel (15 min)</li>
-        <li><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#c99a4e; margin-right:0.4rem;"></span>2. Carlos y Guillermo (15 min)</li>
-        <li><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#b33a2e; margin-right:0.4rem;"></span>3. Santiago y César (15 min)</li>
-        <li><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#6f9d7c; margin-right:0.4rem;"></span>4. Mónica, Jadilson, Isabel y Ricardo (20 min)</li>
-        <li><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#7c3aed; margin-right:0.4rem;"></span>5. Juan Manuel (15 min)</li>
-        <li><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#5b7c99; margin-right:0.4rem;"></span>6. Andrés Felipe (15 min)</li>
-        <li><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#c99a4e; margin-right:0.4rem;"></span>7. Arnold (15 min)</li>
-        <li><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#b33a2e; margin-right:0.4rem;"></span>8. Heyller (15 min)</li>
-        <li><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#6f9d7c; margin-right:0.4rem;"></span>9. Juan Camilo (15 min)</li>
-        <li><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#7c3aed; margin-right:0.4rem;"></span>10. Chakiba (15 min)</li>
+      <p style="margin:1rem 0 0.4rem; font-size:0.85rem; color:var(--text-dim); font-weight:bold; text-align:left;">Estudiantes en juego</p>
+      <ul style="margin:0; padding:0; list-style:none; font-size:0.85rem; color:var(--text-dim); line-height:1.9; text-align:left; columns:2; column-gap:1.2rem;">
+        <li><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#5b7c99; margin-right:0.4rem;"></span>1. Johannes Andrés Barrios Raveles (10 min)</li>
+        <li><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#c99a4e; margin-right:0.4rem;"></span>2. Javier Andrés Berrocal Alvarez (10 min)</li>
+        <li><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#b33a2e; margin-right:0.4rem;"></span>3. Jacob Manuel Camacho Acosta (10 min)</li>
+        <li><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#6f9d7c; margin-right:0.4rem;"></span>4. Daniel Navarro Bello (10 min)</li>
+        <li><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#7c3aed; margin-right:0.4rem;"></span>5. Jhon Alonso Penaranda Reyes (10 min)</li>
+        <li><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#5b7c99; margin-right:0.4rem;"></span>6. Juana Iris Rios Morelos (10 min)</li>
+        <li><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#c99a4e; margin-right:0.4rem;"></span>7. Deibis Zuluaga Baena (10 min)</li>
       </ul>
     </div>
   </div>
